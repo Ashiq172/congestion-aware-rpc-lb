@@ -2,6 +2,23 @@
 
 Latency-aware Layer-7 gRPC proxy in Go that routes each unary RPC independently using **Round Robin**, **P2C Least-Requests**, or **EWMA + P2C** to mitigate tail latency under dynamic backend congestion.
 
+## Live Telemetry & Architecture
+
+<table>
+  <tr>
+    <td width="52%" valign="top">
+      <a href="assets/telemetry-hud.svg">
+        <img src="assets/telemetry-hud.svg" alt="Live Telemetry & Benchmark Highlights" width="100%" />
+      </a>
+    </td>
+    <td width="48%" valign="top">
+      <a href="assets/architecture.svg">
+        <img src="assets/architecture.svg" alt="Congestion-Aware RPC Load Balancer Architecture" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
+
 ## Problem
 gRPC multiplexes many RPCs over long-lived HTTP/2 connections, so L4 load balancers balance *connections* rather than individual *requests*. Static L7 Round Robin distributes RPCs evenly even when one backend degrades, inflating tail latency (p95/p99).
 

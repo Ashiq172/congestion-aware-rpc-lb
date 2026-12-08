@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" role="img" aria-labelledby="title desc">
+  <title id="title">Congestion-Aware RPC Load Balancer — Live Telemetry &amp; Benchmark Highlights</title>
+  <desc id="desc">Light-mode Bento-Grid HUD displaying verified p99 latency, throughput, recovery ablation, and overload caveat metrics.</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .title { font-size: 15px; font-weight: 700; fill: #0f172a; letter-spacing: -0.01em; }
+      .subtitle { font-size: 11.5px; font-weight: 500; fill: #64748b; }
+      .card-label { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.06em; text-transform: uppercase; }
+      .hero-num { font-size: 44px; font-weight: 800; fill: #059669; letter-spacing: -0.03em; }
+      .metric-num { font-size: 28px; font-weight: 800; fill: #0f172a; letter-spacing: -0.02em; }
+      .metric-unit { font-size: 13px; font-weight: 600; fill: #64748b; }
+      .body-text { font-size: 12px; font-weight: 500; fill: #334155; }
+      .muted-text { font-size: 11px; font-weight: 500; fill: #64748b; }
+      .pill-text { font-size: 10.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="880" height="460" rx="16" fill="#f8fafc"/>
+  <rect x="0.5" y="0.5" width="879" height="459" rx="15.5" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Top Header Bar -->
+  <text x="28" y="34" class="sans title">Live Telemetry &amp; Benchmark Highlights</text>
+  <text x="28" y="52" class="sans subtitle">ewma-p2c vs. round-robin · open-loop gRPC · 95% t-intervals (n=3 reps)</text>
+
+  <!-- Status Pill -->
+  <rect x="698" y="22" width="154" height="26" rx="13" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <circle cx="713" cy="35" r="4" fill="#10b981"/>
+  <text x="724" y="39" class="mono pill-text" fill="#047857">VERIFIED · 0 ERRORS</text>
+
+  <!-- CARD 1: HERO WIN (Top Left, wide) -->
+  <rect x="24" y="72" width="516" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="24" y="72" width="516" height="4" rx="2" fill="#10b981"/>
+
+  <text x="44" y="102" class="sans card-label">Tail Latency Win · dynamic-local</text>
+  <rect x="372" y="86" width="148" height="22" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="446" y="101" text-anchor="middle" class="mono pill-text" fill="#047857">NON-OVERLAPPING CI</text>
+
+  <text x="44" y="160" class="sans hero-num">-87%</text>
+  <text x="164" y="144" class="sans metric-unit" fill="#0f172a">p99 Latency vs. Round-Robin</text>
+  <text x="164" y="162" class="mono body-text">ewma-p2c: 5.8 ± 0.1 ms  |  RR: 45.9 ± 0.1 ms</text>
+
+  <!-- Mini Visual Bar Comparison -->
+  <text x="44" y="196" class="mono muted-text">ewma-p2c (p99)</text>
+  <rect x="164" y="186" width="42" height="12" rx="4" fill="#10b981"/>
+  <text x="214" y="196" class="mono body-text" fill="#059669">5.8 ms</text>
+
+  <text x="44" y="222" class="mono muted-text">round-robin (p99)</text>
+  <rect x="164" y="212" width="296" height="12" rx="4" fill="#cbd5e1"/>
+  <text x="468" y="222" class="mono muted-text">45.9 ms</text>
+
+  <text x="44" y="250" class="sans muted-text">Slow +40 ms fault shifts across b1 → b2 → b3; p50 remains 4.76 ± 0.12 ms</text>
+
+  <!-- CARD 2: THROUGHPUT & RELIABILITY (Top Right) -->
+  <rect x="556" y="72" width="300" height="196" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="556" y="72" width="300" height="4" rx="2" fill="#2563eb"/>
+
+  <text x="576" y="102" class="sans card-label">Throughput &amp; Reliability</text>
+
+  <text x="576" y="152" class="sans metric-num" fill="#2563eb">150.0 <tspan class="metric-unit">rps</tspan></text>
+  <text x="576" y="172" class="sans body-text">Sustained open-loop arrival rate</text>
+
+  <line x1="576" y1="190" x2="836" y2="190" stroke="#f1f5f9"/>
+
+  <text x="576" y="216" class="mono metric-num" fill="#059669">0 <tspan class="metric-unit">errors</tspan></text>
+  <text x="576" y="236" class="sans muted-text">Across clean, dynamic-local, and</text>
+  <text x="576" y="250" class="sans muted-text">overload scenarios (n=3 reps each)</text>
+
+  <!-- CARD 3: RECOVERY ABLATION (Bottom Left) -->
+  <rect x="24" y="284" width="408" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="24" y="284" width="408" height="4" rx="2" fill="#2563eb"/>
+
+  <text x="44" y="314" class="sans card-label">Recovery Ablation · stale_after=3s + Restart</text>
+
+  <text x="44" y="352" class="sans metric-num">0.08s–0.15s</text>
+  <text x="44" y="370" class="sans muted-text">Reaction (rep1: 0.146s, rep2: 0.082s)</text>
+
+  <text x="234" y="352" class="sans metric-num" fill="#2563eb">4.08s–9.15s</text>
+  <text x="234" y="370" class="sans muted-text">Recovery (rep2: 4.082s, rep1: 9.146s)</text>
+
+  <rect x="44" y="388" width="368" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="56" y="408" class="mono body-text">stale0 baseline: <tspan fill="#dc2626" font-weight="700">never recovered</tspan> (blank recovery_s)</text>
+
+  <!-- CARD 4: HONEST OVERLOAD CAVEAT (Bottom Right) -->
+  <rect x="448" y="284" width="408" height="152" rx="12" fill="#ffffff" stroke="#fde68a"/>
+  <rect x="448" y="284" width="408" height="4" rx="2" fill="#d97706"/>
+
+  <text x="468" y="314" class="sans card-label" fill="#b45309">Honest Caveat · Overload Regime</text>
+  <rect x="734" y="298" width="102" height="22" rx="11" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="785" y="313" text-anchor="middle" class="mono pill-text" fill="#b45309">CI OVERLAPS</text>
+
+  <text x="468" y="352" class="sans metric-num" fill="#b45309">286.7 ± 1209.3 <tspan class="metric-unit">ms</tspan></text>
+  <text x="468" y="372" class="mono body-text">+526% p99 vs. Round-Robin (45.8 ± 0.4 ms)</text>
+
+  <rect x="468" y="388" width="368" height="32" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="480" y="408" class="sans muted-text" fill="#92400e">High variance under saturation (max 384 ms); p50 stays 4.74 ms</text>
+</svg>
