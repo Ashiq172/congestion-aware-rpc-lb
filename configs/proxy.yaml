@@ -1,0 +1,26 @@
+listen: 127.0.0.1:9000
+metrics_listen: 127.0.0.1:9100
+policy: ewma-p2c
+seed: 1
+backends:
+  - {id: b1, addr: "127.0.0.1:9001"}
+  - {id: b2, addr: "127.0.0.1:9002"}
+  - {id: b3, addr: "127.0.0.1:9003"}
+ewma:
+  alpha: 0.3
+  score:
+    epsilon: 100us
+    active_weight: 1
+    unknown_latency: peer-mean
+    initial_latency: 5ms
+    stale_after: 3s
+    explore_probability: 0
+passive_health: {eject_after_failures: 5, eject_for: 5s, error_penalty: 500ms}
+health:
+  enabled: true
+  interval: 1s
+  timeout: 500ms
+  unhealthy_threshold: 2
+  healthy_threshold: 2
+logging: {level: info, format: text}
+shutdown_timeout: 10s

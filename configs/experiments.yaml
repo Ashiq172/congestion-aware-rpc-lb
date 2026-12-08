@@ -1,0 +1,48 @@
+policies: [round-robin, p2c-least-requests, ewma-p2c]
+repetitions: 3
+seed: 42
+proxy_overrides: {ewma_alpha: 0.3, stale_after: 3s}
+backends:
+  - {id: b1, listen: "127.0.0.1:9001", metrics_listen: "127.0.0.1:9201"}
+  - {id: b2, listen: "127.0.0.1:9002", metrics_listen: "127.0.0.1:9202"}
+  - {id: b3, listen: "127.0.0.1:9003", metrics_listen: "127.0.0.1:9203"}
+groups: {core: [clean, overload, dynamic-local]}
+scenarios:
+  clean:
+    name: clean
+    mode: local
+    description: Clean baseline - three identical backends, no impairment.
+    backends: 3
+    workload: {rate: 150, duration: 20s, warmup: 3s, timeout: 2s, work_micros: 2000, cpu_micros: 0, payload_bytes: 128, response_bytes: 128, conns: 1}
+    events: []
+  overload:
+    name: overload
+    mode: local
+    description: b3 becomes slow (+40 ms processing) from t=8s to t=23s.
+    backends: 3
+    workload: {rate: 150, duration: 25s, warmup: 3s, timeout: 2s, work_micros: 2000, cpu_micros: 0, payload_bytes: 128, response_bytes: 128, conns: 1}
+    events:
+      - {at: 8s,  action: backend_delay, backend: b3, delay: 40ms}
+      - {at: 23s, action: backend_delay, backend: b3, delay: 0ms}
+  dynamic-local:
+    name: dynamic-local
+    mode: local
+    description: The slow backend moves b1 -> b2 -> b3 every 10 s (+40 ms processing).
+    backends: 3
+    workload: {rate: 150, duration: 33s, warmup: 3s, timeout: 2s, work_micros: 2000, cpu_micros: 0, payload_bytes: 128, response_bytes: 128, conns: 1}
+    events:
+      - {at: 6s,  action: backend_delay, backend: b1, delay: 40ms}
+      - {at: 16s, action: backend_delay, backend: b1, delay: 0ms}
+      - {at: 16s, action: backend_delay, backend: b2, delay: 40ms}
+      - {at: 26s, action: backend_delay, backend: b2, delay: 0ms}
+      - {at: 26s, action: backend_delay, backend: b3, delay: 40ms}
+      - {at: 33s, action: backend_delay, backend: b3, delay: 0ms}
+  recovery:
+    name: recovery
+    mode: local
+    description: b3 slow (+40 ms) from t=6s to t=16s, then healthy for 29 more seconds.
+    backends: 3
+    workload: {rate: 150, duration: 42s, warmup: 3s, timeout: 2s, work_micros: 2000, cpu_micros: 0, payload_bytes: 128, response_bytes: 128, conns: 1}
+    events:
+      - {at: 6s,  action: backend_delay, backend: b3, delay: 40ms}
+      - {at: 16s, action: backend_delay, backend: b3, delay: 0ms}

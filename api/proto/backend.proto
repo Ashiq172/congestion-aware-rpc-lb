@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package backend.v1;
+
+option go_package = "github.com/example/congestion-aware-rpc-lb/gen/proto/backend;backendpb";
+
+// Backend is the mock microservice used for the experiments. Its simulated
+// processing work is independent of any network impairment applied to the
+// path that reaches it.
+service Backend {
+  // Process simulates a bounded amount of work and returns the backend's identity.
+  rpc Process(ProcessRequest) returns (ProcessResponse);
+}
+
+message ProcessRequest {
+  // Correlates client, proxy and backend logs. Never used as a metric label.
+  string request_id = 1;
+  // Opaque payload (bounded by the backend; larger payloads are rejected).
+  bytes payload = 2;
+  // Requested simulated sleep, in microseconds (clamped by the backend).
+  uint32 work_micros = 3;
+  // Requested simulated CPU busy-work, in microseconds (clamped by the backend).
+  uint32 cpu_micros = 4;
+  // Requested size of response padding, in bytes (clamped by the backend).
+  // Lets bandwidth-limited paths matter in experiments.
+  uint32 response_bytes = 5;
+}
+
+message ProcessResponse {
+  string message = 1;
+  string backend_id = 2;
+  string request_id = 3;
+  // Time the backend actually spent handling the request (sleep + CPU + injected delay).
+  uint64 processing_micros = 4;
+  // Work actually applied after clamping.
+  uint32 applied_work_micros = 5;
+  uint32 applied_cpu_micros = 6;
+  // Injected fixed delay in effect for this request (set via the admin endpoint/config).
+  uint32 injected_delay_micros = 7;
+  bytes padding = 8;
+}
